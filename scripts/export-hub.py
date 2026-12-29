@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Export docs/ as the Galaxy Hub page /agents/ (galaxyproject/galaxy-hub).
+"""Export docs/ as the Galaxy Hub page /agents/local/ (galaxyproject/galaxy-hub).
 
 Usage: scripts/export-hub.py <hub-content-dir>/agents
 
 Writes:
-  - <out>/index.md: single, wide, zero-distraction setup page with 6 harness
-    tabs immediately above the fold (Claude Code, Codex CLI, Antigravity,
+  - <out>/local/index.md: setup page for running galaxy-mcp locally, with 6
+    harness tabs (Claude Code, Codex CLI, Antigravity,
     Orbit, Claude Desktop, and Pi / Cursor / Other), each rendering numbered
     Step 1 -> Step 2 -> Step 3 cards;
-  - <out>/plugins/index.md: 301 redirect stub (/agents/plugins/ -> /agents/) so
-    existing links and #guide-<id> hashes land on /agents/.
+  - <out>/plugins/index.md: 301 redirect stub (/agents/plugins/ -> /agents/local/) so
+    existing links and #guide-<id> hashes land on /agents/local/.
 
 The docs remain the source of truth; rerun after editing them. The tab ids in
 GUIDES must match `tabs` in galaxy-hub (astro/src/components/mdx/HarnessGuides.astro).
@@ -114,8 +114,8 @@ Update Pi packages anytime with `pi update --extensions`.
 </details>"""
 
 LANDING = f"""---
-title: "Use Galaxy from Your AI Agent"
-tease: "Pick your agent — Orbit, Claude Code, Codex CLI, Antigravity, Claude Desktop, Pi, or Cursor — and connect to Galaxy in four clear numbered steps."
+title: "Run Galaxy for AI Agents on Your Own Computer"
+tease: "Setup guides for Orbit, Claude Code, Codex CLI, Antigravity, Claude Desktop, Pi and Cursor, with your API key kept on your machine."
 subsites: [all]
 components: true
 autotoc: false
@@ -133,16 +133,20 @@ generated_from: {REPO_URL}/blob/main/scripts/export-hub.py
 
 <div class="ag-band ag-band--white">
 
-## What your plugins include
+## What the plugins include
 
-Install **`galaxy-mcp`** + **`galaxy-skills`** for everyday analysis. Add the developer sets only if you build XML tool wrappers or construct workflows:
+- **`galaxy-mcp`** connects your agent to Galaxy: histories, datasets, tools, IWC workflows and User-Defined Tools.
+- **`galaxy-skills`** teaches coding agents to use Galaxy well: collections, JupyterLite notebooks (`gxy`), workflow reports and more.
 
-| Plugin | Audience | Contents | Default |
-|--------|----------|----------|---------|
-| **`galaxy-mcp`** | Everyone | Live Galaxy connection (48 MCP tools: histories, datasets, tools, IWC workflows, UDTs) + `galaxy-connect` | **Install** |
-| **`galaxy-skills`** | Analysts & researchers | 7 skills for *using* Galaxy: MCP patterns, collections, JupyterLite notebooks (`gxy`), UDT authoring, workflow reports, `reproduciblify` | **Install** *(coding agents)* |
-| **`galaxy-dev-skills`** | Tool developers | 9 skills for *building* Galaxy: ToolShed XML wrappers (`tool-dev`), Nextflow conversion (`nf-to-galaxy`), `usegalaxy-tools`, UCSC track hubs, Hub news | Optional |
-| **`foundry-skills`** | Workflow engineers | 69 Workflow Foundry casts turning papers, Nextflow, and CWL into validated Galaxy workflows | Optional |
+<details>
+<summary>For tool and workflow developers</summary>
+
+| Plugin | For | Contents |
+|--------|-----|----------|
+| **`galaxy-dev-skills`** | Tool developers | 9 skills for *building* Galaxy: ToolShed XML wrappers (`tool-dev`), Nextflow conversion (`nf-to-galaxy`), `usegalaxy-tools`, UCSC track hubs, Hub news |
+| **`foundry-skills`** | Workflow engineers | 69 Workflow Foundry casts turning papers, Nextflow, and CWL into validated Galaxy workflows |
+
+</details>
 
 ## More in this section
 
@@ -277,14 +281,16 @@ def main() -> int:
         sys.exit(__doc__)
     out = Path(sys.argv[1]).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.md").write_text(landing())
-    print(f"wrote {out / 'index.md'}")
+    local = out / "local"
+    local.mkdir(exist_ok=True)
+    (local / "index.md").write_text(landing())
+    print(f"wrote {local / 'index.md'}")
     plugins_stub = out / "plugins"
     plugins_stub.mkdir(exist_ok=True)
     (plugins_stub / "index.md").write_text(
-        '---\ntitle: "Galaxy for AI Coding Agents"\nredirect: "/agents/"\n---\n'
+        '---\ntitle: "Galaxy for AI Coding Agents"\nredirect: "/agents/local/"\n---\n'
     )
-    print(f"wrote {plugins_stub / 'index.md'} -> /agents/")
+    print(f"wrote {plugins_stub / 'index.md'} -> /agents/local/")
     return 0
 
 

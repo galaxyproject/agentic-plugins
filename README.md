@@ -83,7 +83,7 @@ scripts/
   validate.py                     structural checks (run in CI)
   mcp_smoke.py                    starts galaxy-mcp over stdio and checks its tool list
   cursor-deeplink.py              generates / checks the "Add to Cursor" link in docs
-  export-hub.py                   renders docs/ as Galaxy Hub page (content/agents/)
+  export-hub.py                   renders docs/ as Galaxy Hub page /agents/local/
 .github/
   ci-tools/                       CI-only npm deps (Pi loader check); not part of the Pi package
   workflows/validate.yml          per-harness CI jobs (see Testing)
@@ -143,7 +143,7 @@ python3 scripts/validate.py                   # what CI runs
 
 Only `plugins/galaxy-mcp/`, `docs/` and the hand-written manifest fields are
 edited here; changes to skill content belong upstream. The Galaxy Hub page
-at `/agents/` (plus the `/agents/plugins/` redirect) is generated from `docs/`
+at `/agents/local/` (plus the `/agents/plugins/` redirect) is generated from `docs/`
 with `scripts/export-hub.py <galaxy-hub>/content/agents`; rerun it and
 open a hub pull request after changing a guide. A GitHub Action runs
 the sync every Monday and opens a pull request when anything changed.
